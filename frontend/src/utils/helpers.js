@@ -36,3 +36,14 @@ export const initials = (name = "") =>
   name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 export const rupees = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+
+// doctor photos in /public/images (matched by doctor name)
+const DOCTOR_PHOTOS = {
+  "Dr. Ananya Mehta": "/images/doc1.jpg",
+  "Dr. Rohan Desai": "/images/doc2.jpg",
+  "Dr. Kavya Iyer": "/images/doc3.jpg",
+  "Dr. Arjun Patel": "/images/doc4.jpg",
+  "Dr. Neha Shah": "/images/doc5.jpg",
+  "Dr. Vikram Rao": "/images/doc6.jpg",
+};
+export const doctorPhoto = (name) => DOCTOR_PHOTOS[name] || null;

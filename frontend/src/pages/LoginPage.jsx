@@ -5,7 +5,8 @@ import {
   BadgeCheck, Clock, MapPin, Phone, Mail, ChevronDown, Activity, Users, Award, GraduationCap, Languages,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { API_URL, initials, rupees } from "../utils/helpers";
+import { API_URL, rupees } from "../utils/helpers";
+import DoctorAvatar from "../components/DoctorAvatar";
 
 const homeFor = (role) => (role === "doctor" ? "/doctor" : role === "admin" ? "/admin" : "/my-appointments");
 
@@ -93,15 +94,18 @@ function LoginPage() {
   return (
     <div className="landing">
       <div className="announce">
-        <span><Video size={15} /> Video consultations are now 20% off</span>
+        <span><Video size={15} /> Video consultations are now <b>20% off</b></span>
         <span className="hide-sm"><Phone size={14} /> Helpline 1800-200-4455</span>
+        <span className="hide-sm emergency-pill">Emergency 24x7</span>
+        <button className="btn book-top" onClick={() => scrollTo("login")}><CalendarCheck size={15} /> Book Appointment</button>
       </div>
 
       {/* ===== Hero + login ===== */}
       <section className="login-page">
         <div className="hero">
           <span className="eyebrow">Multi-speciality clinic · Vadodara</span>
-          <h1>Care that fits <span className="accent">your schedule.</span></h1>
+          <h1>Expert care. <span className="accent">On your schedule.</span></h1>
+          <p className="hero-tag">Choose MediSlot Vadodara for personal, patient-first care.</p>
           <p className="hero-sub">
             Book verified specialists in under a minute. Visit the clinic or consult over video, and follow every step of your visit.
           </p>
@@ -110,8 +114,9 @@ function LoginPage() {
             <button className="btn ghost" onClick={() => scrollTo("doctors")}>Meet our doctors</button>
           </div>
 
-          {/* product preview made with CSS */}
+          {/* hero photo with a floating appointment card on top */}
           <div className="preview">
+            <img className="hero-photo" src="/images/hero.jpg" alt="Doctor talking with a patient" />
             <div className="preview-card">
               <div className="row between">
                 <span className="muted small">Next appointment</span>
@@ -120,7 +125,7 @@ function LoginPage() {
                 </span>
               </div>
               <div className="row gap preview-doc">
-                <span className="avatar">RD</span>
+                <DoctorAvatar name="Dr. Rohan Desai" />
                 <div>
                   <strong>Dr. Rohan Desai</strong>
                   <p className="muted small">Cardiology · 15 yrs</p>
@@ -211,7 +216,7 @@ function LoginPage() {
         <div className="team-grid">
           {doctors.map((d) => (
             <div key={d._id} className="team-card">
-              <span className="avatar lg">{initials(d.name)}</span>
+              <DoctorAvatar name={d.name} size="xl" />
               <h4>{d.name}</h4>
               <p className="team-spec">{d.specialization}</p>
               <ul>
@@ -235,14 +240,17 @@ function LoginPage() {
           <span className="eyebrow">Why MediSlot</span>
           <h2>Healthcare without the waiting room stress</h2>
         </div>
-        <div className="why-grid">
-          {WHY.map((w) => (
-            <div key={w.title} className="why-card">
-              <span className="spec-icon">{w.icon}</span>
-              <h4>{w.title}</h4>
-              <p className="muted small">{w.text}</p>
-            </div>
-          ))}
+        <div className="why-layout">
+          <img className="why-photo" src="/images/clinic.jpg" alt="MediSlot clinic" />
+          <div className="why-grid">
+            {WHY.map((w) => (
+              <div key={w.title} className="why-card">
+                <span className="spec-icon">{w.icon}</span>
+                <h4>{w.title}</h4>
+                <p className="muted small">{w.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="steps">
@@ -252,6 +260,24 @@ function LoginPage() {
               <strong>{t}</strong>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ===== Video consult banner ===== */}
+      <section className="video-band">
+        <div className="video-inner">
+          <div>
+            <span className="eyebrow light">Online consultation</span>
+            <h2>See a doctor from home, pay 20% less</h2>
+            <p>Pick Video consult while booking. Same doctors, same care, no travel and no waiting room.</p>
+            <ul>
+              <li><BadgeCheck size={18} /> Same verified specialists</li>
+              <li><ShieldCheck size={18} /> Private, secure call</li>
+              <li><Clock size={18} /> Join at your slot time</li>
+            </ul>
+            <button className="btn primary" onClick={() => scrollTo("login")}>Book a video consult</button>
+          </div>
+          <img src="/images/video.jpg" alt="Patient on a video consultation" />
         </div>
       </section>
 

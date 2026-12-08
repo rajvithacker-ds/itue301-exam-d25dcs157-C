@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
+import FloatingContact from "./components/FloatingContact";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import BookAppointmentPage from "./pages/BookAppointmentPage";
@@ -53,6 +54,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <FloatingContact />
     </div>
   );
 }

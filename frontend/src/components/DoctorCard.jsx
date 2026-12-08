@@ -1,11 +1,12 @@
 import { BadgeCheck, Briefcase } from "lucide-react";
-import { initials, rupees } from "../utils/helpers";
+import { rupees } from "../utils/helpers";
+import DoctorAvatar from "./DoctorAvatar";
 
 function DoctorCard({ doctor, selected, onSelect, onView }) {
   return (
     <div className={"doc-card" + (selected ? " selected" : "") + (!doctor.isAvailable ? " off" : "")}>
       <div className="doc-head">
-        <span className="avatar">{initials(doctor.name)}</span>
+        <DoctorAvatar name={doctor.name} />
         <div>
           <h4>{doctor.name}</h4>
           <p className="muted small">{doctor.specialization}</p>

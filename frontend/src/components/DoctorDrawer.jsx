@@ -1,5 +1,6 @@
 import { X, GraduationCap, Languages, Briefcase, Video } from "lucide-react";
-import { initials, rupees, calcFee } from "../utils/helpers";
+import { rupees, calcFee } from "../utils/helpers";
+import DoctorAvatar from "./DoctorAvatar";
 
 // side panel with the doctor's profile
 function DoctorDrawer({ doctor, onClose, onSelect }) {
@@ -8,7 +9,7 @@ function DoctorDrawer({ doctor, onClose, onSelect }) {
     <div className="overlay" onClick={onClose}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <button className="icon-btn close" onClick={onClose}><X size={20} /></button>
-        <span className="avatar lg">{initials(doctor.name)}</span>
+        <DoctorAvatar name={doctor.name} size="xl" />
         <h2>{doctor.name}</h2>
         <p className="muted">{doctor.specialization}</p>
 
