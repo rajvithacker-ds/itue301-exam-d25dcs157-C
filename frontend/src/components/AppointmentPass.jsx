@@ -1,4 +1,4 @@
-import { CheckCircle2, CalendarDays, Clock, Video, Building2 } from "lucide-react";
+import { CheckCircle2, CalendarDays, Clock, Video, Building2, Download } from "lucide-react";
 import { formatDate, rupees } from "../utils/helpers";
 
 // QR-style pattern made from the appointment number (just CSS squares)
@@ -24,6 +24,7 @@ function AppointmentPass({ appointment, doctor, onViewAll, onBookAnother }) {
 
       <div className="pass">
         <div className="pass-left">
+          <span className="pass-brand">MediSlot Clinic · Appointment Pass</span>
           <span className="muted small">Appointment No.</span>
           <strong className="pass-no">{appointment.appointmentNo}</strong>
           <h3>{doctor?.name}</h3>
@@ -42,7 +43,9 @@ function AppointmentPass({ appointment, doctor, onViewAll, onBookAnother }) {
       </div>
 
       <div className="row gap center">
-        <button className="btn primary" onClick={onViewAll}>View my appointments</button>
+        {/* opens the browser print window; choose "Save as PDF" to download */}
+        <button className="btn primary" onClick={() => window.print()}><Download size={16} /> Download pass (PDF)</button>
+        <button className="btn ghost" onClick={onViewAll}>View my appointments</button>
         <button className="btn ghost" onClick={onBookAnother}>Book another</button>
       </div>
     </div>
